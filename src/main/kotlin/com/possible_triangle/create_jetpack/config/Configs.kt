@@ -61,6 +61,10 @@ object Configs {
         ServerPlayNetworking.send(player, SyncConfigMessage(LOCAL_SERVER))
     }
 
+    /** Server-side only; see [ServerConfig.landingBlast]. */
+    val landingBlast: Boolean
+        get() = LOCAL_SERVER.landingBlast
+
     @JvmStatic
     fun register() {
         ConfigRegistry.INSTANCE.register(CJConstants.MOD_ID, ModConfig.Type.COMMON, SERVER_SPEC)

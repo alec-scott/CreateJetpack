@@ -47,6 +47,10 @@ Registrate datagen is not run: the committed `src/generated/resources` are used 
 - **Air check** (`JetpackItem.isUsable`): upstream only looked at the emptiest worn tank (Create sorts by air, lowest
   first), so a jetpack left on 1 air (hover costs 1, climbing 2) blocked flight even with a full backtank worn. It now
   accepts any worn tank with enough air for a climb tick (found in game 2026-11-26).
+- **Landing blast** (not upstream, added 2026-11-28 at the user's request): with the engine on (G) and a worn tank
+  that has air, fall damage is cancelled (Fabric `ServerLivingEntityEvents.ALLOW_DAMAGE`, fall damage tag), costing one
+  second of climbing air and puffing air particles at the feet. Upstream only avoided fall damage while thrusting
+  (climbing or hover). Server config `features.landing_blast` (default true, server-side, not synced).
 - **Key category**: Flight Lib's key category lang key is now `key.category.flightlib.jetpack` (26.1 key categories);
   Create Jetpack's lang files override its name with "Create Jetpack" as upstream did.
 

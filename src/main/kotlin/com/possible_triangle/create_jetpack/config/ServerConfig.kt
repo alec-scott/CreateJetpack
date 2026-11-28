@@ -60,6 +60,13 @@ class ServerConfig(
     private val elytraBoostValue = builder.defineInRange("features.elytra_boost", 1.25, 1.0, 100.0)
     override val elytraBoost get() = elytraBoostValue.get()
 
+    // 26.1 port addition: server-side only (read from the local config, not synced to players).
+    private val landingBlastValue =
+        builder
+            .comment("Cancel fall damage while the jetpack engine is on and has air (costs one second of climbing air)")
+            .define("features.landing_blast", true)
+    val landingBlast get() = landingBlastValue.get()
+
     private val enchantmentsList =
         builder.defineListAllowEmpty("enchantments.list", emptyList<String>(), { "" }) { true }
     private val enchantmentsIsBlacklist = builder.define("enchantments.is_blacklist", true)

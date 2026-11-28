@@ -80,6 +80,10 @@ open class JetpackItem(
         return BacktankUtil.getAllWithAir(context.entity).any { BacktankUtil.getAir(it) >= cost }
     }
 
+    /** Landing blast (26.1 port addition): uses one second of climbing air; false when no worn tank has enough. */
+    fun consumeLandingBlast(context: Context): Boolean =
+        isUsable(context) && BacktankUtil.canAbsorbDamage(context.entity, secondsPerTank(FlightAction.UP))
+
     override fun createParticles(): ParticleOptions =
         if (Configs.CLIENT.spawnSnowParticles) {
             ParticleTypes.SNOWFLAKE
